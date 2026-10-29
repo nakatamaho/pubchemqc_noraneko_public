@@ -1,0 +1,74 @@
+--- a/cclib/parser/data.py	2026-10-29 11:13:46.243046237 +0900
++++ b/cclib/parser/data.py	2024-06-11 20:30:48.000000000 +0900
+@@ -58,7 +58,7 @@
+         moenergies -- molecular orbital energies (list of arrays[1], hartree)
+         moments -- molecular multipole moments (list of arrays[], a.u.)
+         mosyms -- orbital symmetries (list of lists)
+-        mpenergies -- molecular electronic energies with Møller-Plesset corrections (array[2], hartree)
++        mpenergies -- molecular electronic energies with Moller-Plesset corrections (array[2], hartree)
+         mult -- multiplicity of the system (integer)
+         natom -- number of atoms (integer)
+         nbasis -- number of basis functions (integer)
+@@ -167,6 +167,9 @@
+         "scannames": Attribute(list, "variable names", "optimization:scan"),
+         "scanparm": Attribute(list, "PES parameter values", "optimization:scan"),
+         "scfenergies": Attribute(numpy.ndarray, "scf energies", "optimization:scf"),
++        "nn_energy": Attribute(float, "nuclear nuclear energy", "optimization:scf"),
++        "en_energy": Attribute(float, "electron nuclear energy", "optimization:scf"),
++        "k_energy": Attribute(float, "kinetic energy", "optimization:scf"),
+         "scftargets": Attribute(numpy.ndarray, "targets", "optimization:scf"),
+         "scfvalues": Attribute(list, "values", "optimization:scf"),
+         "temperature": Attribute(float, "temperature", "properties"),
+--- a/cclib/parser/fchkparser.py	2026-10-29 11:13:46.243046237 +0900
++++ b/cclib/parser/fchkparser.py	2024-06-11 21:25:46.000000000 +0900
+@@ -155,7 +155,7 @@
+             count = int(line.split()[-1])
+             assert count == self.nmo
+ 
+-            energies = numpy.array(self._parse_block(inputfile, count, float, "Alpha MO Energies"))
++            energies = numpy.array(self._parse_block(inputfile, count, float, "Beta MO Energies"))
+             self.append_attribute("moenergies", energies)
+ 
+         if line[0:11] == "Shell types":
+@@ -261,11 +261,11 @@
+ 
+         if line[0:18] == "ETran state values":
+             # This section is organized as follows:
+-            # ·First the properties of each excited state (up to net):
++            # First the properties of each excited state (up to net):
+             # E, {muNx,muNy,muNz,muvelNx,muvelNy,muvelNz,mmagNx,mmagNy,mmagNz,unkX,unkY,unkZ,unkX,unkY,unkZ}_N=1,net
+-            # ·Then come 48 items (only if Freq is requested)
++            # Then come 48 items (only if Freq is requested)
+             # They were all 0.000 in G09, but get an actual value in G16
+-            # ·Then, the derivates of each property with respect to Cartesian coordiates only for target state (netroot)
++            # Then, the derivates of each property with respect to Cartesian coordiates only for target state (netroot)
+             # For each Cartesian coordiate, all derivatives wrt to it are included:
+             #  dE/dx1 dmux/dx1 dmuy/dx1 ... unkZ/dx1
+             #  dE/dy1 dmux/dy1 dmuy/dy1 ... unkZ/dy1
+@@ -294,7 +294,7 @@
+             self.set_attribute("etdips", etdips)
+ 
+             # Osc. Strength from Etr dipoles
+-            # oscs = 2/3 * Etr(au) * dip²(au)
++            # oscs = 2/3 * Etr(au) * dip(au)
+             etoscs = [
+                 2.0 / 3.0 * e * numpy.linalg.norm(numpy.array(dip)) ** 2
+                 for e, dip in zip(etenergies, etdips)
+--- a/cclib/parser/gaussianparser.py	2026-10-29 11:13:46.247046312 +0900
++++ b/cclib/parser/gaussianparser.py	2024-06-11 20:29:47.000000000 +0900
+@@ -570,6 +570,15 @@
+                         )
+                     self.append_attribute("moments", hexadecapole)
+ 
++        if "N-N=" in line:
++        # e.g.  N-N= 1.022196131254D+03 E-N=-5.161115066072D+03  KE= 1.316427396264D+03
++            pattern = r"N-N=\s*([+-]?\d+\.\d+D[+-]\d+)\s*E-N=\s*([+-]?\d+\.\d+D[+-]\d+)\s*KE=\s*([+-]?\d+\.\d+D[+-]\d+)"
++            match = re.search(pattern, line)
++            if match:
++                self.set_attribute("nn_energy", float(match.group(1).replace('D', 'E')))
++                self.set_attribute("en_energy", float(match.group(2).replace('D', 'E')))
++                self.set_attribute("k_energy", float(match.group(3).replace('D', 'E')))
++
+         # Catch message about completed optimization.
+         if line[1:23] == "Optimization completed":
+             if not hasattr(self, "optdone"):

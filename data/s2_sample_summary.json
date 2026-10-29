@@ -1,0 +1,19 @@
+{
+ "source": "scripts/s2_from_gaussian_logs.py on raw blocks Compound_000000000001_000000025000, Compound_000005700001_000005725000, Compound_000132425001_000132450000 (00done_new_camphor.20250625); partial reads of each block, 2026-10-27",
+ "cation": {
+  "n": 1188,
+  "median": 0.7676,
+  "p99": 0.8258,
+  "max": 1.0743,
+  "frac_gt_0.80": 0.05808080808080808,
+  "n_gt_1.00": 1
+ },
+ "anion": {
+  "n": 1221,
+  "median": 0.7642,
+  "p99": 0.794,
+  "max": 0.9018,
+  "frac_gt_0.80": 0.005733005733005733,
+  "n_gt_1.00": 0
+ }
+}

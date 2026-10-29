@@ -1,0 +1,1513 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PubChemQC wB97X-D per-molecule record",
+ "description": "Inferred from 500 records. Each file holds one object keyed by the 12-digit zero-padded PubChem CID; its value follows this schema. A missing key means the quantity was not available.",
+ "type": "object",
+ "additionalProperties": {
+  "type": "object",
+  "properties": {
+   "pubchem": {
+    "description": "PubChem metadata and identifiers of the source record (6 November 2020 snapshot).",
+    "type": "object",
+    "properties": {
+     "PUBCHEM_COMPOUND_CID": {
+      "type": "string"
+     },
+     "PUBCHEM_COMPOUND_CANONICALIZED": {
+      "type": "string"
+     },
+     "PUBCHEM_CACTVS_COMPLEXITY": {
+      "type": "string"
+     },
+     "PUBCHEM_CACTVS_HBOND_ACCEPTOR": {
+      "type": "string"
+     },
+     "PUBCHEM_CACTVS_HBOND_DONOR": {
+      "type": "string"
+     },
+     "PUBCHEM_CACTVS_ROTATABLE_BOND": {
+      "type": "string"
+     },
+     "PUBCHEM_CACTVS_SUBSKEYS": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_OPENEYE_NAME": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_CAS_NAME": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_NAME_MARKUP": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_NAME": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_SYSTEMATIC_NAME": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_TRADITIONAL_NAME": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_INCHI": {
+      "type": "string"
+     },
+     "PUBCHEM_IUPAC_INCHIKEY": {
+      "type": "string"
+     },
+     "PUBCHEM_XLOGP3_AA": {
+      "type": "string"
+     },
+     "PUBCHEM_EXACT_MASS": {
+      "type": "string"
+     },
+     "PUBCHEM_MOLECULAR_FORMULA": {
+      "type": "string"
+     },
+     "PUBCHEM_MOLECULAR_WEIGHT": {
+      "type": "string"
+     },
+     "PUBCHEM_OPENEYE_CAN_SMILES": {
+      "type": "string"
+     },
+     "PUBCHEM_OPENEYE_ISO_SMILES": {
+      "type": "string"
+     },
+     "PUBCHEM_CACTVS_TPSA": {
+      "type": "string"
+     },
+     "PUBCHEM_MONOISOTOPIC_WEIGHT": {
+      "type": "string"
+     },
+     "PUBCHEM_TOTAL_CHARGE": {
+      "type": "string"
+     },
+     "PUBCHEM_HEAVY_ATOM_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_ATOM_DEF_STEREO_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_ATOM_UDEF_STEREO_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_BOND_DEF_STEREO_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_BOND_UDEF_STEREO_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_ISOTOPIC_ATOM_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_COMPONENT_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_CACTVS_TAUTO_COUNT": {
+      "type": "string"
+     },
+     "PUBCHEM_COORDINATE_TYPE": {
+      "type": "string"
+     },
+     "PUBCHEM_BONDANNOTATIONS": {
+      "type": "string"
+     },
+     "PUBCHEM_XLOGP3": {
+      "type": "string"
+     },
+     "PUBCHEM_NONSTANDARDBOND": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "PUBCHEM_ATOM_DEF_STEREO_COUNT",
+     "PUBCHEM_ATOM_UDEF_STEREO_COUNT",
+     "PUBCHEM_BOND_DEF_STEREO_COUNT",
+     "PUBCHEM_BOND_UDEF_STEREO_COUNT",
+     "PUBCHEM_CACTVS_COMPLEXITY",
+     "PUBCHEM_CACTVS_HBOND_ACCEPTOR",
+     "PUBCHEM_CACTVS_HBOND_DONOR",
+     "PUBCHEM_CACTVS_ROTATABLE_BOND",
+     "PUBCHEM_CACTVS_SUBSKEYS",
+     "PUBCHEM_CACTVS_TAUTO_COUNT",
+     "PUBCHEM_CACTVS_TPSA",
+     "PUBCHEM_COMPONENT_COUNT",
+     "PUBCHEM_COMPOUND_CANONICALIZED",
+     "PUBCHEM_COMPOUND_CID",
+     "PUBCHEM_COORDINATE_TYPE",
+     "PUBCHEM_EXACT_MASS",
+     "PUBCHEM_HEAVY_ATOM_COUNT",
+     "PUBCHEM_ISOTOPIC_ATOM_COUNT",
+     "PUBCHEM_IUPAC_CAS_NAME",
+     "PUBCHEM_IUPAC_INCHI",
+     "PUBCHEM_IUPAC_INCHIKEY",
+     "PUBCHEM_IUPAC_NAME",
+     "PUBCHEM_IUPAC_NAME_MARKUP",
+     "PUBCHEM_IUPAC_OPENEYE_NAME",
+     "PUBCHEM_IUPAC_SYSTEMATIC_NAME",
+     "PUBCHEM_IUPAC_TRADITIONAL_NAME",
+     "PUBCHEM_MOLECULAR_FORMULA",
+     "PUBCHEM_MOLECULAR_WEIGHT",
+     "PUBCHEM_MONOISOTOPIC_WEIGHT",
+     "PUBCHEM_OPENEYE_CAN_SMILES",
+     "PUBCHEM_OPENEYE_ISO_SMILES",
+     "PUBCHEM_TOTAL_CHARGE"
+    ]
+   },
+   "wB97X-D_def2-SVP": {
+    "description": "Neutral geometry optimization and harmonic vibrational analysis at wB97X-D/def2-SVP.",
+    "type": "object",
+    "properties": {
+     "neutral": {
+      "description": "Closed-shell singlet neutral molecule.",
+      "type": "object",
+      "properties": {
+       "formula": {
+        "type": "string"
+       },
+       "inchi": {
+        "type": "string"
+       },
+       "inchikey": {
+        "type": "string"
+       },
+       "canonical smiles": {
+        "type": "string"
+       },
+       "smiles": {
+        "type": "string"
+       },
+       "molecular weight": {
+        "type": "string"
+       },
+       "exactmass": {
+        "type": "string"
+       },
+       "trajectory": {
+        "description": "Optimization history; keys '1', '2', ... are steps in order.",
+        "type": "object",
+        "properties": {
+         "number of conformers": {
+          "description": "Number of stored optimization steps (legacy name; not CREST conformers).",
+          "type": "integer"
+         }
+        },
+        "patternProperties": {
+         "^[0-9]+$": {
+          "type": "object",
+          "properties": {
+           "atomic coordinates": {
+            "description": "Cartesian coordinates of this step, angstrom (input orientation).",
+            "type": "array",
+            "items": {
+             "type": "array",
+             "items": {
+              "type": "number"
+             }
+            }
+           },
+           "atomic numbers": {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           },
+           "force": {
+            "description": "Atomic forces (negative energy gradient) of this step, hartree/bohr.",
+            "type": "array",
+            "items": {
+             "type": "array",
+             "items": {
+              "type": "number"
+             }
+            }
+           },
+           "atomic numbers for force": {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           },
+           "total energy": {
+            "description": "Total electronic energy of this step, hartree.",
+            "type": "number"
+           },
+           "nuclear repulsion energy": {
+            "description": "Nuclear repulsion energy of this step, hartree.",
+            "type": "number"
+           }
+          },
+          "required": [
+           "atomic coordinates",
+           "atomic numbers",
+           "atomic numbers for force",
+           "force",
+           "nuclear repulsion energy",
+           "total energy"
+          ]
+         }
+        },
+        "required": [
+         "number of conformers"
+        ]
+       },
+       "atomcharges": {
+        "type": "object",
+        "properties": {
+         "mulliken": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        },
+        "required": [
+         "mulliken"
+        ]
+       },
+       "atomcoords": {
+        "description": "Cartesian coordinates, angstrom (standard orientation).",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "atomnos": {
+        "description": "Atomic numbers.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "charge": {
+        "type": "integer"
+       },
+       "en_energy": {
+        "type": "number"
+       },
+       "enthalpy": {
+        "type": "number"
+       },
+       "entropy": {
+        "type": "number"
+       },
+       "freeenergy": {
+        "type": "number"
+       },
+       "homos": {
+        "description": "Zero-based index of the highest occupied orbital per spin.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "k_energy": {
+        "type": "number"
+       },
+       "metadata": {
+        "type": "object",
+        "properties": {
+         "package": {
+          "type": "string"
+         },
+         "methods": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "legacy_package_version": {
+          "type": "string"
+         },
+         "package_version": {
+          "type": "string"
+         },
+         "platform": {
+          "type": "string"
+         },
+         "num_cpu": {
+          "type": "integer"
+         },
+         "symmetry_detected": {
+          "type": "string"
+         },
+         "symmetry_used": {
+          "type": "string"
+         },
+         "functional": {
+          "type": "string"
+         },
+         "cpu_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "wall_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "success": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "cpu_time",
+         "functional",
+         "legacy_package_version",
+         "methods",
+         "num_cpu",
+         "package",
+         "package_version",
+         "platform",
+         "success",
+         "symmetry_detected",
+         "symmetry_used",
+         "wall_time"
+        ]
+       },
+       "moenergies": {
+        "description": "Molecular orbital energies per spin, hartree.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "moments": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "mult": {
+        "type": "integer"
+       },
+       "natom": {
+        "type": "integer"
+       },
+       "nbasis": {
+        "type": "integer"
+       },
+       "nmo": {
+        "type": "integer"
+       },
+       "nn_energy": {
+        "type": "number"
+       },
+       "optdone": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "polarizabilities": {
+        "description": "Element 0: static polarizability tensor (3x3, atomic units). Element 1: parser artefact (first ten values of the fchk polarizability-derivative block read as a 4x4 matrix); do not use.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "pressure": {
+        "type": "number"
+       },
+       "rotconsts": {
+        "description": "Rotational constants, GHz.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "scfenergies": {
+        "description": "SCF total energies, hartree.",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "temperature": {
+        "type": "number"
+       },
+       "vibdisps": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "vibfconsts": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "vibfreqs": {
+        "description": "Harmonic vibrational frequencies, cm^-1 (negative values are imaginary).",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "vibirs": {
+        "description": "Infrared intensities, km/mol.",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "vibramans": {
+        "description": "Raman activities, angstrom^4/amu.",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "vibrmasses": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "zpve": {
+        "type": "number"
+       },
+       "properties": {
+        "type": "object",
+        "properties": {
+         "energy": {
+          "type": "object",
+          "properties": {
+           "alpha": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "beta": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "total": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "alpha",
+           "beta",
+           "total"
+          ]
+         }
+        },
+        "required": [
+         "energy"
+        ]
+       },
+       "total dipole moment": {
+        "type": "number"
+       },
+       "hessian": {
+        "description": "Cartesian energy Hessian without mass weighting.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "required": [
+       "atomcharges",
+       "atomcoords",
+       "atomnos",
+       "canonical smiles",
+       "charge",
+       "en_energy",
+       "enthalpy",
+       "entropy",
+       "exactmass",
+       "formula",
+       "freeenergy",
+       "hessian",
+       "homos",
+       "inchi",
+       "inchikey",
+       "k_energy",
+       "metadata",
+       "moenergies",
+       "molecular weight",
+       "moments",
+       "mult",
+       "natom",
+       "nbasis",
+       "nmo",
+       "nn_energy",
+       "optdone",
+       "polarizabilities",
+       "pressure",
+       "properties",
+       "rotconsts",
+       "scfenergies",
+       "smiles",
+       "temperature",
+       "total dipole moment",
+       "trajectory",
+       "vibdisps",
+       "vibfconsts",
+       "vibfreqs",
+       "vibirs",
+       "vibramans",
+       "vibrmasses",
+       "zpve"
+      ]
+     }
+    },
+    "required": [
+     "neutral"
+    ]
+   },
+   "wB97X-D_def2-SVPD": {
+    "description": "Calculations at wB97X-D/def2-SVPD on the optimized neutral geometry.",
+    "type": "object",
+    "properties": {
+     "neutral": {
+      "description": "Closed-shell singlet neutral molecule.",
+      "type": "object",
+      "properties": {
+       "atomcharges": {
+        "type": "object",
+        "properties": {
+         "mulliken": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "mulliken_sum": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        },
+        "required": [
+         "mulliken"
+        ]
+       },
+       "atomcoords": {
+        "description": "Cartesian coordinates, angstrom (standard orientation).",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "atomnos": {
+        "description": "Atomic numbers.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "charge": {
+        "type": "integer"
+       },
+       "en_energy": {
+        "type": "number"
+       },
+       "etdips": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "etenergies": {
+        "description": "Excitation energies, hartree (singlets and triplets interleaved by energy).",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "etmagdips": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "etoscs": {
+        "description": "Oscillator strengths of the excited states.",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "etrotats": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "etsecs": {
+        "description": "Excitation coefficients (contributions down to 0.01 printed by Gaussian).",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": [
+            "array",
+            "number"
+           ],
+           "items": {
+            "type": "integer"
+           }
+          }
+         }
+        }
+       },
+       "etsyms": {
+        "description": "Spin and symmetry label of each excited state; use to select singlets or triplets.",
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "etveldips": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "homos": {
+        "description": "Zero-based index of the highest occupied orbital per spin.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "k_energy": {
+        "type": "number"
+       },
+       "metadata": {
+        "type": "object",
+        "properties": {
+         "package": {
+          "type": "string"
+         },
+         "methods": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "legacy_package_version": {
+          "type": "string"
+         },
+         "package_version": {
+          "type": "string"
+         },
+         "platform": {
+          "type": "string"
+         },
+         "num_cpu": {
+          "type": "integer"
+         },
+         "symmetry_detected": {
+          "type": "string"
+         },
+         "symmetry_used": {
+          "type": "string"
+         },
+         "functional": {
+          "type": "string"
+         },
+         "opt_state": {
+          "type": "integer"
+         },
+         "cpu_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "wall_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "success": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "cpu_time",
+         "functional",
+         "legacy_package_version",
+         "methods",
+         "num_cpu",
+         "opt_state",
+         "package",
+         "package_version",
+         "platform",
+         "success",
+         "symmetry_detected",
+         "symmetry_used",
+         "wall_time"
+        ]
+       },
+       "moenergies": {
+        "description": "Molecular orbital energies per spin, hartree.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "moments": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "mult": {
+        "type": "integer"
+       },
+       "natom": {
+        "type": "integer"
+       },
+       "nbasis": {
+        "type": "integer"
+       },
+       "nmo": {
+        "type": "integer"
+       },
+       "nn_energy": {
+        "type": "number"
+       },
+       "rotconsts": {
+        "description": "Rotational constants, GHz.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "scfenergies": {
+        "description": "SCF total energies, hartree.",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "properties": {
+        "type": "object",
+        "properties": {
+         "energy": {
+          "type": "object",
+          "properties": {
+           "alpha": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "beta": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "total": {
+            "type": "number"
+           },
+           "ionization potential": {
+            "type": "number"
+           },
+           "electron affinity": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "alpha",
+           "beta",
+           "total"
+          ]
+         }
+        },
+        "required": [
+         "energy"
+        ]
+       },
+       "total dipole moment": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "atomcharges",
+       "atomcoords",
+       "atomnos",
+       "charge",
+       "en_energy",
+       "etdips",
+       "etenergies",
+       "etmagdips",
+       "etoscs",
+       "etrotats",
+       "etsecs",
+       "etsyms",
+       "etveldips",
+       "homos",
+       "k_energy",
+       "metadata",
+       "moenergies",
+       "moments",
+       "mult",
+       "natom",
+       "nbasis",
+       "nmo",
+       "nn_energy",
+       "properties",
+       "rotconsts",
+       "scfenergies",
+       "total dipole moment"
+      ]
+     },
+     "cation": {
+      "description": "Unrestricted doublet cation at the neutral geometry (single point).",
+      "type": "object",
+      "properties": {
+       "atomcharges": {
+        "type": "object",
+        "properties": {
+         "mulliken": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        },
+        "required": [
+         "mulliken"
+        ]
+       },
+       "atomcoords": {
+        "description": "Cartesian coordinates, angstrom (standard orientation).",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "atomnos": {
+        "description": "Atomic numbers.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "atomspins": {
+        "description": "Atomic spin populations (Mulliken).",
+        "type": "object",
+        "properties": {
+         "mulliken": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "mulliken_sum": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        },
+        "required": [
+         "mulliken",
+         "mulliken_sum"
+        ]
+       },
+       "charge": {
+        "type": "integer"
+       },
+       "en_energy": {
+        "type": "number"
+       },
+       "homos": {
+        "description": "Zero-based index of the highest occupied orbital per spin.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "k_energy": {
+        "type": "number"
+       },
+       "metadata": {
+        "type": "object",
+        "properties": {
+         "package": {
+          "type": "string"
+         },
+         "methods": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "legacy_package_version": {
+          "type": "string"
+         },
+         "package_version": {
+          "type": "string"
+         },
+         "platform": {
+          "type": "string"
+         },
+         "num_cpu": {
+          "type": "integer"
+         },
+         "symmetry_detected": {
+          "type": "string"
+         },
+         "symmetry_used": {
+          "type": "string"
+         },
+         "functional": {
+          "type": "string"
+         },
+         "cpu_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "wall_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "success": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "cpu_time",
+         "functional",
+         "legacy_package_version",
+         "methods",
+         "num_cpu",
+         "package",
+         "package_version",
+         "platform",
+         "success",
+         "symmetry_detected",
+         "symmetry_used",
+         "wall_time"
+        ]
+       },
+       "moenergies": {
+        "description": "Molecular orbital energies per spin, hartree.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "moments": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "mult": {
+        "type": "integer"
+       },
+       "natom": {
+        "type": "integer"
+       },
+       "nbasis": {
+        "type": "integer"
+       },
+       "nmo": {
+        "type": "integer"
+       },
+       "nn_energy": {
+        "type": "number"
+       },
+       "rotconsts": {
+        "description": "Rotational constants, GHz.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "scfenergies": {
+        "description": "SCF total energies, hartree.",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "properties": {
+        "type": "object",
+        "properties": {
+         "energy": {
+          "type": "object",
+          "properties": {
+           "alpha": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "beta": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "total": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "alpha",
+           "beta",
+           "total"
+          ]
+         }
+        },
+        "required": [
+         "energy"
+        ]
+       },
+       "total dipole moment": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "atomcharges",
+       "atomcoords",
+       "atomnos",
+       "atomspins",
+       "charge",
+       "en_energy",
+       "homos",
+       "k_energy",
+       "metadata",
+       "moenergies",
+       "moments",
+       "mult",
+       "natom",
+       "nbasis",
+       "nmo",
+       "nn_energy",
+       "properties",
+       "rotconsts",
+       "scfenergies",
+       "total dipole moment"
+      ]
+     },
+     "anion": {
+      "description": "Unrestricted doublet anion at the neutral geometry (single point).",
+      "type": "object",
+      "properties": {
+       "atomcharges": {
+        "type": "object",
+        "properties": {
+         "mulliken": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        },
+        "required": [
+         "mulliken"
+        ]
+       },
+       "atomcoords": {
+        "description": "Cartesian coordinates, angstrom (standard orientation).",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "atomnos": {
+        "description": "Atomic numbers.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "atomspins": {
+        "description": "Atomic spin populations (Mulliken).",
+        "type": "object",
+        "properties": {
+         "mulliken": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "mulliken_sum": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         }
+        },
+        "required": [
+         "mulliken",
+         "mulliken_sum"
+        ]
+       },
+       "charge": {
+        "type": "integer"
+       },
+       "en_energy": {
+        "type": "number"
+       },
+       "homos": {
+        "description": "Zero-based index of the highest occupied orbital per spin.",
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "k_energy": {
+        "type": "number"
+       },
+       "metadata": {
+        "type": "object",
+        "properties": {
+         "package": {
+          "type": "string"
+         },
+         "methods": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "legacy_package_version": {
+          "type": "string"
+         },
+         "package_version": {
+          "type": "string"
+         },
+         "platform": {
+          "type": "string"
+         },
+         "num_cpu": {
+          "type": "integer"
+         },
+         "symmetry_detected": {
+          "type": "string"
+         },
+         "symmetry_used": {
+          "type": "string"
+         },
+         "functional": {
+          "type": "string"
+         },
+         "cpu_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "wall_time": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "success": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "cpu_time",
+         "functional",
+         "legacy_package_version",
+         "methods",
+         "num_cpu",
+         "package",
+         "package_version",
+         "platform",
+         "success",
+         "symmetry_detected",
+         "symmetry_used",
+         "wall_time"
+        ]
+       },
+       "moenergies": {
+        "description": "Molecular orbital energies per spin, hartree.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "moments": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "mult": {
+        "type": "integer"
+       },
+       "natom": {
+        "type": "integer"
+       },
+       "nbasis": {
+        "type": "integer"
+       },
+       "nmo": {
+        "type": "integer"
+       },
+       "nn_energy": {
+        "type": "number"
+       },
+       "rotconsts": {
+        "description": "Rotational constants, GHz.",
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "scfenergies": {
+        "description": "SCF total energies, hartree.",
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "properties": {
+        "type": "object",
+        "properties": {
+         "energy": {
+          "type": "object",
+          "properties": {
+           "alpha": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "beta": {
+            "type": "object",
+            "properties": {
+             "homo": {
+              "type": "number"
+             },
+             "gap": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "gap",
+             "homo"
+            ]
+           },
+           "total": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "alpha",
+           "beta",
+           "total"
+          ]
+         }
+        },
+        "required": [
+         "energy"
+        ]
+       },
+       "total dipole moment": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "atomcharges",
+       "atomcoords",
+       "atomnos",
+       "atomspins",
+       "charge",
+       "en_energy",
+       "homos",
+       "k_energy",
+       "metadata",
+       "moenergies",
+       "moments",
+       "mult",
+       "natom",
+       "nbasis",
+       "nmo",
+       "nn_energy",
+       "properties",
+       "rotconsts",
+       "scfenergies",
+       "total dipole moment"
+      ]
+     }
+    },
+    "required": [
+     "neutral"
+    ]
+   }
+  },
+  "required": [
+   "pubchem",
+   "wB97X-D_def2-SVP",
+   "wB97X-D_def2-SVPD"
+  ]
+ }
+}

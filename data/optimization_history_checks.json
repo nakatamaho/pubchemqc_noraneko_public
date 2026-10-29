@@ -1,0 +1,13 @@
+{
+ "source": "scripts/check_optimization_histories.py --blocks 40 --seed 1 (same 40 blocks as the 40-block B3LYP sample); 2026-10-28",
+ "molecules": 125880,
+ "steps": 3004788,
+ "enn_rel_max": 4.45515e-07,
+ "e_last_abs_max": 5.12e-09,
+ "fsum_max": 8e-09,
+ "fmax_last_median": 1.799e-06,
+ "n_fmax_last_gt_1.5e-5": 176,
+ "fmax_last_max": 0.000530542,
+ "de_rel_median_of_molecule_medians": 0.0291378,
+ "sign_agreement_mean": 0.9807229569431204
+}

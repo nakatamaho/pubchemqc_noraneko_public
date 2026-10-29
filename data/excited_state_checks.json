@@ -1,0 +1,25 @@
+{
+ "molecules": 11398933,
+ "complete_10s_10t": 11398837,
+ "nonpositive_energy": 13801,
+ "unordered_singlets": 0,
+ "unordered_triplets": 0,
+ "wavelength_mismatch": 0,
+ "s1_below_t1": 464,
+ "t1_below_0.5ev": 12052,
+ "s1_ev": {
+  "p01": 2.75,
+  "median": 4.805,
+  "p99": 7.486
+ },
+ "t1_ev": {
+  "p01": 1.622,
+  "median": 3.452,
+  "p99": 7.281
+ },
+ "s1_minus_t1_ev": {
+  "p01": 0.079,
+  "median": 1.342,
+  "p99": 2.645
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "provenance": "Production logs data_process/logs/build_pubchemqc_csv_sets_20260625.log (row counts of the five CSV tables) and make_paper_tables_20260625.log (tab_redox.tex, tab_completion.tex). The gs_td_set counts were recounted from the master CSV on 2026-10-26 with scripts/recount_master_csv.py; see data/master_csv_recount_20261026.json.",
+  "neutral_optimization_frequency_completed": null,
+  "archive_inventory": {
+    "provenance": "Author-reported tar inventory (tar --seek -tf, .gas.json.xz entries). The 2026-10-26 recount found 11,398,933 rows and 11,398,933 unique CIDs in the master CSV, equal to the JSON entry count.",
+    "tar_files": 4606,
+    "gas_json_xz_entries": 11398933,
+    "method": "tar --seek --blocking-factor=1 -tf; count only .gas.json.xz entries",
+    "all_tar_commands_succeeded": true,
+    "elapsed_minutes_approx": 42,
+    "extracted_to_disk": false,
+    "unique_cids_verified": false,
+    "calculation_success_verified": false,
+    "verification_flag_scope": "independent checks in this checkout, not author confirmation",
+    "json_master_cid_membership_author_confirmed": true,
+    "optimization_completion_author_confirmed": true,
+    "master_retains_imaginary_frequency_endpoints": true
+  },
+  "gs_td_set": {
+    "total": 11398933,
+    "cation": 11135936,
+    "anion": 10945691,
+    "both": 10691720
+  },
+  "gs_td_min_set": {
+    "total": 11297779,
+    "cation": 11037437,
+    "anion": 10847265,
+    "both": 10595844
+  }
+}

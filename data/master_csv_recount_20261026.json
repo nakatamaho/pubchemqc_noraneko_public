@@ -1,0 +1,29 @@
+{
+ "rows": 11398933,
+ "unique_cids": 11398933,
+ "topology": {
+  "SKELETON": 362452,
+  "TAUTOMER_INCHI": 4249731,
+  "STRICT": 6734506,
+  "COMPOSITION_CHANGED": 16507,
+  "REARRANGED": 33231,
+  "TAUTOMER_RDKIT": 2506
+ },
+ "imaginary": {
+  "0": 11297779,
+  "1": 98202,
+  ">=2": 778,
+  "missing:": 2174
+ },
+ "ion_status_pairs": {
+  "success|success": 10691720,
+  "success|absent": 444216,
+  "absent|success": 253971,
+  "absent|absent": 9026
+ },
+ "traj_positive": 11396326,
+ "traj_total": 277758982,
+ "traj_mean": 24.372677826169593,
+ "traj_median": 21,
+ "traj_max": 275
+}

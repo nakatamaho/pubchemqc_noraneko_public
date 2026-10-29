@@ -1,0 +1,19 @@
+--- a/cclib/parser/fchkparser.py	2024-06-11 21:25:46.000000000 +0900
++++ b/cclib/parser/fchkparser.py	2026-10-28 09:41:05.885993569 +0900
+@@ -190,9 +190,13 @@
+ 
+             self.set_attribute("grads", gradient)
+ 
+-        if line[0:14] == "Polarizability":
+-            polarizability = numpy.asarray(self._parse_block(inputfile, 6, float, "Polarizability"))
+-            self.append_attribute("polarizabilities", utils.block_to_matrix(polarizability))
++        # Match the static polarizability block only; "Polarizability
++        # Derivatives" also starts with "Polarizability" and was previously
++        # read here as a spurious 4x4 matrix.
++        if line[0:14] == "Polarizability" and line[14:15] == " " and line.split()[1] == "R":
++            count = int(line.split()[-1])
++            polarizability = numpy.asarray(self._parse_block(inputfile, count, float, "Polarizability"))
++            self.append_attribute("polarizabilities", utils.block_to_matrix(polarizability[:count]))
+ 
+         if line[0:25] == "Cartesian Force Constants":
+             count = int(line.split()[-1])

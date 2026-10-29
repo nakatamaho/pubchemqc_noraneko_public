@@ -1,0 +1,50 @@
+{
+ "source": "scripts/compare_b3lyp2017_geometries.py --blocks 0 over all 2,624 blocks present in both datasets; 2026-10-27/28",
+ "molecules_in_shared_blocks": 5651633,
+ "shared_cids": 2534968,
+ "status": {
+  "inchi_differs": 200,
+  "ok": 2499049,
+  "no_graph_match": 34333,
+  "element_mismatch": 1386
+ },
+ "duplicates_skipped": 0,
+ "compared": 2499049,
+ "median_rmsd": 0.7913,
+ "pct_lt_0.2": 24.4,
+ "pct_0.2_0.5": 8.2,
+ "pct_ge_0.5": 67.4,
+ "pct_mirror_only": 5.8,
+ "by_heavy_atoms": {
+  "1-5": {
+   "n": 8005,
+   "pct_ge_0.5": 20.3,
+   "pct_lt_0.2": 73.7,
+   "median": 0.0255
+  },
+  "6-10": {
+   "n": 327985,
+   "pct_ge_0.5": 53.9,
+   "pct_lt_0.2": 37.5,
+   "median": 0.5514
+  },
+  "11-15": {
+   "n": 1606032,
+   "pct_ge_0.5": 69.0,
+   "pct_lt_0.2": 23.0,
+   "median": 0.8225
+  },
+  "16-20": {
+   "n": 554765,
+   "pct_ge_0.5": 71.2,
+   "pct_lt_0.2": 20.1,
+   "median": 0.9409
+  },
+  "21-99": {
+   "n": 2262,
+   "pct_ge_0.5": 62.0,
+   "pct_lt_0.2": 26.7,
+   "median": 0.7751
+  }
+ }
+}
