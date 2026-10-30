@@ -1,3 +1,19 @@
+# Job scripts
+
+## Conformer search (CREST)
+
+`runqc_xtbandcrest.sh` runs the conformer stage for one molecule: an Open
+Babel structure from the isomeric SMILES (`obabel --addh --gen3d`, 1 h limit)
+and the PubChem 3D structure, if any, are optimized with GFN2-xTB
+(`xtb --opt`); the lower-energy one starts
+`crest <start>.xyz -gfn2 -quick -prop ohess -T 40` (gas phase, 10 h limit),
+and `crest_best.xyz` is the starting geometry for the DFT jobs.
+`do_chunk_crest.sh` runs a chunk of 1,024 molecules (sorted by molecular
+weight, two searches at a time) on a 40-core HOKUSAI BigWave node;
+`setupdir_crest.py` prepares the per-molecule directories from the input
+JSON lines (CID, isomeric SMILES, charge, PubChem 3D coordinates). Only
+neutral molecules are run.
+
 # Gaussian job scripts
 
 Scripts used to run the DFT calculations for one molecule (`run_g16_*.sh`)
