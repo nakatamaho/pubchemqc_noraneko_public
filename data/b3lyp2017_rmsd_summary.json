@@ -10,41 +10,42 @@
  },
  "duplicates_skipped": 0,
  "compared": 2499049,
- "median_rmsd": 0.7913,
- "pct_lt_0.2": 24.4,
- "pct_0.2_0.5": 8.2,
- "pct_ge_0.5": 67.4,
+ "median_rmsd": 0.8036,
+ "pct_lt_0.2": 24.3,
+ "pct_0.2_0.5": 8.1,
+ "pct_ge_0.5": 67.6,
  "pct_mirror_only": 5.8,
  "by_heavy_atoms": {
   "1-5": {
    "n": 8005,
-   "pct_ge_0.5": 20.3,
-   "pct_lt_0.2": 73.7,
-   "median": 0.0255
+   "pct_lt_0.2": 73.5,
+   "pct_ge_0.5": 20.5,
+   "median": 0.0257
   },
   "6-10": {
    "n": 327985,
-   "pct_ge_0.5": 53.9,
-   "pct_lt_0.2": 37.5,
-   "median": 0.5514
+   "pct_lt_0.2": 37.2,
+   "pct_ge_0.5": 54.4,
+   "median": 0.5571
   },
   "11-15": {
    "n": 1606032,
-   "pct_ge_0.5": 69.0,
-   "pct_lt_0.2": 23.0,
-   "median": 0.8225
+   "pct_lt_0.2": 22.9,
+   "pct_ge_0.5": 69.3,
+   "median": 0.8347
   },
   "16-20": {
    "n": 554765,
-   "pct_ge_0.5": 71.2,
    "pct_lt_0.2": 20.1,
-   "median": 0.9409
+   "pct_ge_0.5": 71.4,
+   "median": 0.9525
   },
   "21-99": {
    "n": 2262,
-   "pct_ge_0.5": 62.0,
-   "pct_lt_0.2": 26.7,
-   "median": 0.7751
+   "pct_lt_0.2": 26.6,
+   "pct_ge_0.5": 62.2,
+   "median": 0.7901
   }
- }
+ },
+ "mirror_rule": "mirror RMSD used only when the PubChem isomeric SMILES has no '@' (no specified tetrahedral stereo); recomputed 2026-10-30"
 }

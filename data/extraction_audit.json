@@ -1,0 +1,18 @@
+{
+ "source": "scripts/audit_extraction.py, 100 molecules each from three raw blocks (00done_new_camphor.20250625: Compound_000000000001_000000025000, Compound_000005700001_000005725000, Compound_000132425001_000132450000); 2026-10-30",
+ "audited": 300,
+ "other_run": 0,
+ "freq_max": 5e-05,
+ "ir_max": 5e-05,
+ "raman_max": 5e-05,
+ "hess_max": 0.0,
+ "hessfreq_max": 0.000269,
+ "exc_max_ev": 0.000183,
+ "osc_max": 5.74e-05,
+ "traj_coord_max": 0.0,
+ "traj_e_max": 0.0,
+ "traj_f_max": 0.0,
+ "spin_labels_match": 300,
+ "traj_steps_equal_log_minus_one": 300,
+ "traj_steps_total": 9370
+}

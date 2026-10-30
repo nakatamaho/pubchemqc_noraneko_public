@@ -35,9 +35,9 @@ def main():
     ax.set_xlabel("Vertical excitation energy (eV)")
     ax.set_ylabel("Number of molecules")
     ax.set_xlim(0, 10)
-    ax.set_ylim(bottom=0)
+    ax.set_ylim(0, 1.3 * max(np.histogram(s1, bins)[0].max(), np.histogram(t1, bins)[0].max()))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{int(v):,}"))
-    ax.legend(frameon=False, fontsize=8, loc="center right")
+    ax.legend(frameon=False, fontsize=8, loc="upper right", ncol=1)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     fig.tight_layout()

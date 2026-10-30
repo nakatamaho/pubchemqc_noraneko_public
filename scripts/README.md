@@ -99,6 +99,7 @@ python3 read_msgpack_record.py 000000000962.gas.msgpack.xz
 | `recount_master_csv.py` | Master CSV | Independent recount of the master-table numbers (rows, unique CIDs, identifier agreement, imaginary frequencies, ionic completion, optimization steps); standard library only |
 | `compare_b3lyp2017_geometries.py` | 2017 PubChemQC B3LYP JSON archive and `Compound_*.tar` | Heavy-atom RMSD (direct and mirrored) between the two datasets' geometries for CIDs with identical PubChem InChI |
 | `compare_pm6_geometries.py` | `Compound_*.tar` directory and the PubChemQC PM6 v2.0.0 PostgreSQL database | Same RMSD comparison against PM6 neutral singlet (`S0`) geometries for a random set of blocks (`data/pm6_rmsd_summary.json`) |
+| `summarize_rmsd_pairs.py` | Pair file of either comparison | Summary statistics (mirror RMSD only for molecules without a specified stereocentre) |
 | `s2_from_gaussian_logs.py` | One raw-output block `.tar.xz` | `<S**2>` before and after annihilation for every cation and anion log (sample in `data/s2_sample/`) |
 | `make_json_schema.py` | One `Compound_*.tar` | `schema/record.schema.json`: JSON Schema of the per-molecule records with units |
 | `check_optimization_histories.py` | `Compound_*.tar` directory | Consistency checks of the optimization histories (nuclear repulsion, final energy, forces against energy changes) |
@@ -106,6 +107,9 @@ python3 read_msgpack_record.py 000000000962.gas.msgpack.xz
 | `check_excited_states.py` | Master CSV | Completeness, sign and order of the 10+10 excitation energies, wavelength consistency, S1/T1 statistics (`data/excited_state_checks.json`) |
 | `make_s1_figure.py` | Output of `check_excited_states.py --dump` | `figures/excitation_energy_hist.png` |
 | `make_validation_figures.py` | `gs_td_min_set` CSV (or its `.npz` cache) | `figures/elements_count.png` and `figures/IP_vs_minusHOMO.png` in the Scientific Data style |
+| `audit_extraction.py` | Raw-output block (`.tar.xz`) and `Compound_*.tar` directory | Comparison of JSON records with raw Gaussian outputs: frequencies, IR, Raman, Hessian, excitations, optimization steps (`data/extraction_audit.json`) |
+| `read_record.py` | One `.gas.json.xz` or `.gas.msgpack.xz` record | Record with the release 1.0.0 corrections applied (only the valid polarizability kept; MessagePack arrays reshaped). Use this reader. |
+| `build_sample_bundle.py` | Raw-output block, JSON tars, MessagePack block | Small self-contained sample (records, raw files, schema, readers) |
 | `render_population_counts.py` | `data/manuscript_population_counts.json` | `latex/population_counts.tex` (count macros used in the text) |
 
 Not every statistic uses the same CSV. The identifier-agreement and
