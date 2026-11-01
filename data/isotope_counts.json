@@ -1,0 +1,11 @@
+{
+ "isotope_labelled": 48690,
+ "labels": {
+  "TAUTOMER_INCHI": 46754,
+  "SKELETON": 1537,
+  "COMPOSITION_CHANGED": 126,
+  "REARRANGED": 256,
+  "TAUTOMER_RDKIT": 17
+ },
+ "same_isotope_free_inchi_as_other_cid": 34512
+}

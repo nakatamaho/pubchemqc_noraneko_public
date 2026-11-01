@@ -1,0 +1,14 @@
+{
+ "rdkit": "2026.09.1",
+ "rows": 414696,
+ "counts": {
+  "COMPOSITION_CHANGED.differ": 13470,
+  "COMPOSITION_CHANGED.failed": 3037,
+  "REARRANGED.differ": 30140,
+  "REARRANGED.failed": 3091,
+  "SKELETON.differ": 200925,
+  "SKELETON.failed": 161527,
+  "TAUTOMER_RDKIT.differ": 5,
+  "TAUTOMER_RDKIT.match": 2501
+ }
+}

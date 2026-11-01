@@ -111,6 +111,12 @@ python3 read_msgpack_record.py 000000000962.gas.msgpack.xz
 | `read_record.py` | One `.gas.json.xz` or `.gas.msgpack.xz` record | Record with the release 1.0.0 corrections applied (only the valid polarizability kept; MessagePack arrays reshaped). Use this reader. |
 | `build_sample_bundle.py` | Raw-output block, JSON tars, MessagePack block | Small self-contained sample (records, raw files, schema, readers) |
 | `render_population_counts.py` | `data/manuscript_population_counts.json` | `latex/population_counts.tex` (count macros used in the text) |
+| `csv_property_checks.py` | Master CSV (`.csv.xz`) | Excited-state completeness and signs, lowest-frequency bins, ion and IE/EA availability (`data/csv_property_checks.json`), and the rows that reach the RDKit tier |
+| `json_property_checks.py` | `Compound_*.tar` directory | Per-property availability in the JSON records: present, finite, expected size (`data/json_property_checks.json`) |
+| `csv_problem_rows.py` | Master CSV (`.csv.xz`) | CIDs with missing excited states, negative excitation energies or a missing imaginary-frequency count (`data/csv_problem_rows.tsv`) |
+| `count_isotopes.py` | Master CSV (`.csv.xz`) | Isotope-labelled records (InChI `/i` layer), their labels and unlabelled counterparts (`data/isotope_counts.json`) |
+| `rerun_rdkit_tier.py` | Rows written by `csv_property_checks.py` | Re-evaluation of the `TAUTOMER_RDKIT` tier with the installed RDKit (`data/rdkit_tier_rerun.json`) |
+| `render_property_counts.py` | The four JSON files above | `latex/property_counts.tex` (count macros used in the text) |
 
 Not every statistic uses the same CSV. The identifier-agreement and
 imaginary-frequency tables use the master table. The element counts and the
@@ -132,17 +138,25 @@ python3 render_population_counts.py --check  # verify the tracked fragment is cu
 (singlet-fission, TADF, gap, chemical-space and scaffold plots), which are
 not part of the Data Descriptor. Select the needed figures with `--figures`.
 
+## 3. Distribution
+
+| Script | Input | Output |
+|---|---|---|
+| `ia_upload_csv.sh` | Directory of the five CSV tables | Internet Archive item `pubchemqc-wb97xd_def2svpd_wb97xd_def2svp` with the CSV tables |
+| `ia_upload_json.py` | `Compound_*.tar` directory | One uncompressed tar per million CIDs added to the same item |
+
 ## Dependencies
 
 - Python 3.9 or later
 - `polars`: statistics scripts and `make_figures.py`
 - `numpy`, `matplotlib`: `make_figures.py`
-- `rdkit`: optional for `extract_csv_tar_inchi_smiles.py` (`TAUTOMER_RDKIT`
+- `rdkit`: `rerun_rdkit_tier.py`; optional for `extract_csv_tar_inchi_smiles.py` (`TAUTOMER_RDKIT`
   level); required for the chemical-space and scaffold figures in
   `make_figures.py`
 - `umap-learn`, `scikit-learn`: only for the chemical-space figures
 - `xz` command: `build_pubchemqc_csv_sets.py`
 - `msgpack`, `numpy`: `read_msgpack_record.py`
+- `internetarchive`: `ia_upload_csv.sh`, `ia_upload_json.py`
 
 ## Known gaps
 

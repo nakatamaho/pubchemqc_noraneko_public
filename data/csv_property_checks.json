@@ -1,0 +1,25 @@
+{
+ "rows": 11398933,
+ "exc_10s10t_finite": 11398837,
+ "exc_any_zero": 0,
+ "exc_any_negative": 13809,
+ "cation_energy_finite": 11135936,
+ "anion_energy_finite": 10945691,
+ "ie_finite": 11135936,
+ "ea_finite": 10945691,
+ "ie_and_ea_finite": 10691720,
+ "imag_count_missing": 2174,
+ "imag_missing_lowest_freq_present": 0,
+ "isotope_labelled": 0,
+ "isotope_labelled_same_parent_inchi_as_other_cid": 0,
+ "lowest_freq_bins_of_rows_with_imaginary_modes": {
+  "<-10": 66281,
+  "<-100": 858,
+  "<-50": 3940,
+  "<0": 27887,
+  "<-500": 10,
+  "<-1000": 4
+ },
+ "max_abs_ie_minus_energy_difference_hartree": 0.0,
+ "max_abs_ea_minus_energy_difference_hartree": 0.0
+}
