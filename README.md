@@ -8,7 +8,13 @@ molecules, with about 278 million optimization steps carrying energies and
 atomic forces.
 
 - CSV tables: Zenodo, https://doi.org/10.5281/zenodo.23749554
-- Per-molecule JSON records: https://nakatamaho.riken.jp/pubchemqc.riken.jp/
+- Per-molecule JSON records: Internet Archive, in two items (MD5 checksums in
+  `data/ia_json_bundle_md5sums.txt`)
+  - CIDs up to 132,000,000, with a MessagePack sample and a copy of the CSV
+    tables: https://archive.org/details/pubchemqc-wb97xd_def2svpd_wb97xd_def2svp
+  - CIDs from 132,000,001, with an 18-molecule sample bundle:
+    https://archive.org/details/pubchemqc-wb97xd_def2svpd_wb97xd_def2svp-part2
+- Project page: https://nakatamaho.github.io/pubchemqc.riken.jp/
 - Data Descriptor: in preparation for Scientific Data
 
 ## Contents
