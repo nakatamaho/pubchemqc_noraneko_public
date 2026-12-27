@@ -51,3 +51,10 @@ hyperpolarizability is not included. See `cclib/README.md` and
 
 BSD 2-Clause License (see `LICENSE`). cclib is distributed under its own
 BSD 3-Clause License. The data are released under CC BY 4.0.
+
+## Credits
+
+- Maho Nakata (RIKEN Cluster for Pioneering Research; Software Technology and
+  Artificial Intelligence Research Laboratory, Chiba Institute of Technology)
+- Toshiyuki Maeda (Software Technology and Artificial Intelligence Research
+  Laboratory, Chiba Institute of Technology)
