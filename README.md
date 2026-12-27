@@ -33,9 +33,11 @@ atomic forces.
 
 1. Input: PubChem Compound snapshot of 6 November 2020; neutral records with
    an even number of electrons.
-2. Initial 3D structure from the isomeric SMILES with Open Babel 3.1.1.
-3. Conformer search with CREST 2.12 and GFN2-xTB (`--quick`); the
-   lowest-energy conformer is passed on.
+2. Initial 3D structures: one from the isomeric SMILES with Open Babel (version
+   not recorded) and, where available, the PubChem3D conformer; the one of
+   lower GFN2-xTB energy is used.
+3. Conformer search with CREST 2.10.2 (xtb 6.3.3) or CREST 2.11 (xtb 6.4.0)
+   and GFN2-xTB (`-quick -prop ohess`); the lowest-energy conformer is passed on.
 4. Gaussian 16 Rev. C.02 jobs (`calculation/`).
 5. Extraction to records (`extraction/`, cclib in `cclib/`).
 6. CSV tables and checks (`scripts/`).

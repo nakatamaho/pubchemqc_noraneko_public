@@ -1,0 +1,14 @@
+{
+  "upload_type": "software",
+  "license": "bsd-2-clause",
+  "creators": [
+    {
+      "name": "Nakata, Maho",
+      "affiliation": "RIKEN Cluster for Pioneering Research; Software Technology and Artificial Intelligence Research Laboratory, Chiba Institute of Technology"
+    },
+    {
+      "name": "Maeda, Toshiyuki",
+      "affiliation": "Software Technology and Artificial Intelligence Research Laboratory, Chiba Institute of Technology"
+    }
+  ]
+}
