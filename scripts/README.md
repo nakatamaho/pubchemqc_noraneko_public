@@ -103,6 +103,7 @@ python3 read_msgpack_record.py 000000000962.gas.msgpack.xz
 | `s2_from_gaussian_logs.py` | One raw-output block `.tar.xz` | `<S**2>` before and after annihilation for every cation and anion log (sample in `data/s2_sample/`) |
 | `make_json_schema.py` | One `Compound_*.tar` | `schema/record.schema.json`: JSON Schema of the per-molecule records with units |
 | `check_optimization_histories.py` | `Compound_*.tar` directory | Consistency checks of the optimization histories (nuclear repulsion, final energy, forces against energy changes) |
+| `recheck_optimization_histories.py` | `Compound_*.tar` directory | Same blocks: sign agreement pooled over all step pairs, net force at every step, array shapes, vibrational array lengths against linearity (`data/optimization_history_recheck.json`) |
 | `sample_topology_labels_xz.py` | Master CSV (`.csv.xz`) | 20 random molecules per non-`STRICT` `topology_match_level` (`data/topology_examples.csv`) |
 | `check_excited_states.py` | Master CSV | Completeness, sign and order of the 10+10 excitation energies, wavelength consistency, S1/T1 statistics (`data/excited_state_checks.json`) |
 | `make_s1_figure.py` | Output of `check_excited_states.py --dump` | `figures/excitation_energy_hist.png` |
@@ -116,7 +117,7 @@ python3 read_msgpack_record.py 000000000962.gas.msgpack.xz
 | `csv_problem_rows.py` | Master CSV (`.csv.xz`) | CIDs with missing excited states, negative excitation energies or a missing imaginary-frequency count (`data/csv_problem_rows.tsv`) |
 | `count_isotopes.py` | Master CSV (`.csv.xz`) | Isotope-labelled records (InChI `/i` layer), their labels and unlabelled counterparts (`data/isotope_counts.json`) |
 | `rerun_rdkit_tier.py` | Rows written by `csv_property_checks.py` | Re-evaluation of the `TAUTOMER_RDKIT` tier with the installed RDKit (`data/rdkit_tier_rerun.json`) |
-| `render_property_counts.py` | The four JSON files above | `latex/property_counts.tex` (count macros used in the text) |
+| `render_property_counts.py` | The JSON files above | `latex/property_counts.tex` (count macros used in the text) |
 
 Not every statistic uses the same CSV. The identifier-agreement and
 imaginary-frequency tables use the master table. The element counts and the

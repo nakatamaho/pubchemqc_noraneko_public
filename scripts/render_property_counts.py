@@ -3,6 +3,8 @@
 
 Sources: data/json_property_checks.json (json_property_checks.py),
 data/csv_property_checks.json (csv_property_checks.py),
+data/excited_state_checks.json (check_excited_states.py),
+data/optimization_history_recheck.json (recheck_optimization_histories.py),
 data/isotope_counts.json (count_isotopes.py) and data/rdkit_tier_rerun.json
 (rerun_rdkit_tier.py). Output: latex/property_counts.tex.
 """
@@ -20,6 +22,7 @@ def main():
     js = json.loads((ROOT / 'data/json_property_checks.json').read_text())
     cs = json.loads((ROOT / 'data/csv_property_checks.json').read_text())
     iso = json.loads((ROOT / 'data/isotope_counts.json').read_text())
+    ex = json.loads((ROOT / 'data/excited_state_checks.json').read_text())
     n = js['records']
     if cs['rows'] != n:
         raise ValueError('JSON records and CSV rows differ')
@@ -36,14 +39,22 @@ def main():
         complete = js[f'{key}.complete']
         define(f'PCAvail{tag}', f'{complete:,}')
         define(f'PCAvail{tag}Missing', f'{n - complete:,}')
-        define(f'PCAvail{tag}Pct', f'{100 * complete / n:.2f}')
+        define(f'PCAvail{tag}Pct', f'{100 * complete / n:.4f}')
         define(f'PCAvail{tag}Incomplete', f"{js[f'{key}.present'] - complete:,}")
     define('PCAvailIEEA', f"{cs['ie_and_ea_finite']:,}")
-    define('PCAvailIEEAPct', f"{100 * cs['ie_and_ea_finite'] / n:.2f}")
+    define('PCAvailIEEAPct', f"{100 * cs['ie_and_ea_finite'] / n:.4f}")
     define('PCCsvExcComplete', f"{cs['exc_10s10t_finite']:,}")
     define('PCCsvExcMissing', f"{n - cs['exc_10s10t_finite']:,}")
     define('PCExcZero', f"{cs['exc_any_zero']:,}")
     define('PCExcNegative', f"{cs['exc_any_negative']:,}")
+    if ex['molecules'] != n or ex['complete_10s_10t'] != cs['exc_10s10t_finite'] or cs['exc_any_zero']:
+        raise ValueError('excited-state summaries differ')
+    define('PCCsvExcCompletePct', f"{100 * cs['exc_10s10t_finite'] / n:.4f}")
+    define('PCExcNegComplete', f"{ex['nonpositive_energy']:,}")
+    define('PCExcNegIncomplete', f"{cs['exc_any_negative'] - ex['nonpositive_energy']:,}")
+    define('PCExcChecked', f"{ex['complete_10s_10t'] - ex['nonpositive_energy']:,}")
+    define('PCExcLowTone', f"{ex['t1_below_0.5ev']:,}")
+    define('PCExcSoneBelowTone', f"{ex['s1_below_t1']:,}")
     bins = cs['lowest_freq_bins_of_rows_with_imaginary_modes']
     for key, tag in (('<0', 'ZeroTen'), ('<-10', 'TenFifty'), ('<-50', 'FiftyHundred'),
                      ('<-100', 'HundredFiveHundred'), ('<-500', 'FiveHundredThousand'),
@@ -59,6 +70,27 @@ def main():
     define('PCRdkitLabelled', f"{sum(v for k, v in c.items() if k.startswith('TAUTOMER_RDKIT.')):,}")
     define('PCRdkitReproduced', f"{c.get('TAUTOMER_RDKIT.match', 0):,}")
     define('PCRdkitNew', f"{sum(v for k, v in c.items() if k.endswith('.match') and not k.startswith('TAUTOMER_RDKIT.')):,}")
+    failed = sum(v for k, v in c.items() if k.endswith('.failed'))
+    labelled = sum(v for k, v in c.items() if k.startswith('TAUTOMER_RDKIT.'))
+    if c.get('TAUTOMER_RDKIT.failed', 0):
+        raise ValueError('the text states that all TAUTOMER_RDKIT rows were evaluable')
+    define('PCRdkitEvaluable', f"{rd['rows'] - failed:,}")
+    define('PCRdkitEvaluablePct', f"{100 * (rd['rows'] - failed) / rd['rows']:.2f}\\%")
+    define('PCRdkitFailed', f"{failed:,}")
+    define('PCRdkitFailedPct', f"{100 * failed / rd['rows']:.2f}\\%")
+    define('PCRdkitOtherEvaluable', f"{rd['rows'] - failed - labelled:,}")
+    h = json.loads((ROOT / 'data/optimization_history_recheck.json').read_text())
+    if not (h['molecules_with_history'] == h['molecules_with_eligible_pairs'] == h['histories_with_valid_arrays']
+            == h['histories_with_consecutive_steps']) or h['records_with_vibrations'] != h['vibration_lengths_match_linearity']:
+        raise ValueError('the text states that all histories and vibrational arrays passed')
+    define('PCHistRecords', f"{h['records']:,}")
+    define('PCHistValid', f"{h['histories_with_valid_arrays']:,}")
+    define('PCHistVib', f"{h['records_with_vibrations']:,}")
+    define('PCHistPairs', f"{h['eligible_pairs']:,}")
+    define('PCHistAgree', f"{h['agreeing_pairs']:,}")
+    define('PCHistAgreePct', f"{100 * h['sign_agreement_pooled']:.1f}\\%")
+    define('PCHistAgreeMolPct', f"{100 * h['sign_agreement_mean_of_molecules']:.1f}\\%")
+    define('PCHistRelPct', f"{100 * h['de_rel_median_of_molecule_medians']:.1f}\\%")
     OUTPUT.write_text('\n'.join(lines) + '\n')
 
 

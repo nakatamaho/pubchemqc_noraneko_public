@@ -56,7 +56,6 @@ BSD 3-Clause License. The data are released under CC BY 4.0.
 
 ## Credits
 
-- Maho Nakata (RIKEN Cluster for Pioneering Research; Software Technology and
-  Artificial Intelligence Research Laboratory, Chiba Institute of Technology)
+- Maho Nakata (RIKEN Cluster for Pioneering Research)
 - Toshiyuki Maeda (Software Technology and Artificial Intelligence Research
   Laboratory, Chiba Institute of Technology)

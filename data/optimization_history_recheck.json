@@ -1,0 +1,21 @@
+{
+ "records": 126043,
+ "errors": 0,
+ "molecules_with_history": 125880,
+ "steps": 3004788,
+ "molecules_with_eligible_pairs": 125880,
+ "eligible_pairs": 1118763,
+ "agreeing_pairs": 1088938,
+ "sign_agreement_pooled": 0.9733410919023958,
+ "sign_agreement_mean_of_molecules": 0.9807229592706723,
+ "de_rel_median_of_molecule_medians": 0.02913865,
+ "net_force_last_step_max": 8e-09,
+ "net_force_all_steps_max": 9e-09,
+ "fmax_last_median": 1.799e-06,
+ "n_fmax_last_gt_1.5e-5": 176,
+ "histories_with_valid_arrays": 125880,
+ "histories_with_consecutive_steps": 125880,
+ "records_with_vibrations": 126031,
+ "vibration_lengths_match_linearity": 126031,
+ "records_with_10_singlets_10_triplets": 126043
+}

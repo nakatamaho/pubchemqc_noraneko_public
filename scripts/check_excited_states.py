@@ -62,6 +62,11 @@ def main():
     q = lambda v, p: sorted(v)[int(p * (len(v) - 1))]
     for name, v in (("s1_ev", s1s), ("t1_ev", t1s), ("s1_minus_t1_ev", gaps)):
         c[name] = {p: round(q(v, x), 3) for p, x in (("p01", .01), ("median", .5), ("p99", .99))}
+    # the same statistics for the molecules plotted by make_s1_figure.py
+    c["no_imaginary_frequency"] = {"molecules": sum(nomin)}
+    for name, v in (("s1_ev", s1s), ("t1_ev", t1s)):
+        kept = [x for x, k in zip(v, nomin) if k]
+        c["no_imaginary_frequency"][name] = {p: round(q(kept, x), 3) for p, x in (("p01", .01), ("median", .5), ("p99", .99))}
     if "--dump" in sys.argv:
         np.savez_compressed(sys.argv[sys.argv.index("--dump") + 1], s1=np.array(s1s, dtype=np.float32),
                             t1=np.array(t1s, dtype=np.float32), no_imag=np.array(nomin, dtype=bool))
